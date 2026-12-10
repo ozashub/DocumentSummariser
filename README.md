@@ -1,5 +1,7 @@
 # Document Summariser
 
+AI has been used for the JSON schema, prompt and the frontend design. The logic was created by yours truly.
+
 Document Summariser turns PDFs, PowerPoints, and other supported documents into a focused study guide. It extracts the document, sends the result to an AI model, and renders a dark, accessible HTML guide with explanations, questions, flashcards, comparisons, diagrams, dry runs, and revision tasks.
 
 The guide is designed to help learners understand and remember material. It uses plain language, active recall, feedback, and realistic practice instead of producing a long rewritten document.
