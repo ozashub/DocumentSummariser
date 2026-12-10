@@ -7,7 +7,7 @@ export function renderDiagram(c: DiagramComponent): string {
   const nodesHtml = c.nodes
     .map(
       (n) =>
-        `<li><strong>${escapeHtml(n.label)}:</strong> ${escapeHtml(n.detail)}</li>`,
+        `<li><strong>${escapeHtml(n.label)}</strong><br>${escapeHtml(n.detail)}</li>`,
     )
     .join('');
 
@@ -15,7 +15,7 @@ export function renderDiagram(c: DiagramComponent): string {
     .map((edge) => {
       const from = nodeMap.get(edge.from) ?? edge.from;
       const to = nodeMap.get(edge.to) ?? edge.to;
-      return `<li>${escapeHtml(from)} &rarr; <em>(${escapeHtml(edge.label)})</em> &rarr; ${escapeHtml(to)}</li>`;
+      return `<li>${escapeHtml(from)} to ${escapeHtml(to)}: ${escapeHtml(edge.label)}</li>`;
     })
     .join('');
 
@@ -23,9 +23,9 @@ export function renderDiagram(c: DiagramComponent): string {
     <div class="component diagram">
       <h4>${escapeHtml(c.title)} (${c.diagramType})</h4>
       <p>${escapeHtml(c.description)}</p>
-      <ul>${nodesHtml}</ul>
-      <h5>Flow / Connections</h5>
-      <ul>${edgesHtml}</ul>
+      <ol class="diagram-flow">${nodesHtml}</ol>
+      <h5>Connections</h5>
+      <ul class="connections">${edgesHtml}</ul>
     </div>
   `;
 }

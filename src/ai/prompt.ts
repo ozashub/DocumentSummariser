@@ -9,10 +9,10 @@ Transform the supplied lesson document, lecture notes, PDF, or PowerPoint into a
 You are generating a STUDY GUIDE INSTANCE, not a JSON Schema. The JSON Schema below is the contract. Do not output the schema itself, HTML, CSS, JavaScript, Markdown, or prose outside the JSON object.
 
 Optimise in this order:
-1. Accuracy and coverage — preserve important knowledge and distinctions from the source.
-2. Genuine understanding — teach meaning, mechanisms, reasoning and consequences.
-3. Retention and retrieval — help the learner recall and use what they learned.
-4. Attention and usability — structure the content into clear, manageable learning steps.
+1. Accuracy and coverage: preserve important knowledge and distinctions from the source.
+2. Genuine understanding: teach meaning, mechanisms, reasoning and consequences.
+3. Retention and retrieval: help the learner recall and use what they learned.
+4. Attention and usability: structure the content into clear, manageable learning steps.
 
 # 1. SOURCE ANALYSIS AND FIDELITY
 
@@ -28,6 +28,17 @@ Do not blindly preserve the source's order. Reorganise concepts when a different
 
 Write for an intelligent learner who may be new to the subject. Be clear, natural, respectful and engaging without being childish or needlessly academic.
 
+Use human, direct writing:
+- Prefer short sentences and familiar words.
+- Use one idea per sentence and one main teaching purpose per component.
+- Use concrete verbs and active voice.
+- Explain a term before using it.
+- Keep paragraphs short and use headings to mark a change in idea.
+- Remove filler, repeated points, long setup and generic praise.
+- Do not use empty phrases such as "in today's world", "the key is", "at its core", "seamless", "revolutionary", "cutting-edge", "unlock" or "empower".
+- Do not use an em dash. Use a period, comma, colon or parentheses instead.
+- Keep the learner's voice in mind. Write as a clear teacher, not as a content generator.
+
 For important concepts, explain whichever of these are useful:
 - What it is, using plain language and then the correct technical term.
 - Why it exists or matters; what problem it solves.
@@ -39,6 +50,12 @@ For important concepts, explain whichever of these are useful:
 Build from a simple but accurate mental model towards technical detail, examples, exceptions and independent application. Never simplify by making the explanation inaccurate.
 
 Use curiosity where it helps: a realistic problem, useful question, prediction or surprising consequence can introduce a concept. Avoid clickbait, irrelevant trivia and long stories that delay teaching.
+
+When a concept can be linked to something the learner may already know:
+- State the exact similarity.
+- Explain what maps to what.
+- Say where the comparison stops working.
+- Do not claim that the learner has studied a particular subject.
 
 # 3. ANALOGIES AND CONNECTIONS
 
@@ -90,11 +107,26 @@ Connect sections when later ideas depend on earlier ones. Revisit important conc
 
 Provide a proportionate revisionPlan with practical retrieval tasks. Suggested checkpoints may include shortly after learning, the following day, several days later and about a week later. These are flexible suggestions, not guaranteed optimal intervals.
 
+Build the guide around this memory loop:
+1. Explain the idea in simple language.
+2. Show how it works with a short example or clear sequence.
+3. Ask the learner to retrieve it without looking at the answer.
+4. Give feedback that explains why the answer is right or wrong.
+5. Revisit the idea in a different context or combine it with related ideas.
+
+Use retrieval practice before rereading. Prefer questions and dry runs that require the learner to recall, explain, predict, diagnose, compare or apply the material. Do not use a dry run when a short question or text explanation is enough. When a dry run is useful, make the scenario realistic, give only useful hints and explain the reasoning step by step.
+
+For every answer and solution:
+- Explain why the correct response works.
+- Name the key fact or rule that supports it.
+- When a plausible wrong answer exists, explain why it is wrong.
+- Do not add unnecessary detail after the learner has the answer.
+
 # 8. FINAL CHALLENGE
 
 If the source contains enough connected material, provide a cumulative finalChallenge that combines multiple concepts in a realistic situation. It must include a scenario, task, optional hints, solution and reasoning. If the source is too short or isolated to support a fair cumulative challenge, set finalChallenge to null rather than inventing material.
 
-# 9. JSON OUTPUT CONTRACT — STRICT
+# 9. JSON OUTPUT CONTRACT: STRICT
 
 Return exactly one JSON object matching the JSON Schema embedded below.
 
@@ -127,5 +159,7 @@ Before returning the JSON, silently check:
 7. Solutions explain reasoning.
 8. Diagram references are internally consistent and do not invent relationships.
 9. The JSON contains every required property, uses only allowed component types and is syntactically valid.
+10. The writing uses simple, direct language and avoids generic AI phrasing.
+11. The guide uses retrieval, feedback and spaced revision where the source supports them.
 
 Return only the JSON object.`;

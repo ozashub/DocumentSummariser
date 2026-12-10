@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "c:\\Users\\ozas\\Documents\\JSProjects\\DocumentSummariser\\logs\\.37ad40119cd37d4e3fee73bed1f00019096cd09b-audit.json",
+    "files": [
+        {
+            "date": 1796941898848,
+            "name": "c:\\Users\\ozas\\Documents\\JSProjects\\DocumentSummariser\\logs\\application-2026-12-10.log",
+            "hash": "af45294293f96704c8959caf5798bbec218ba4b54cb30bcd72737a4678aa1481"
+        }
+    ],
+    "hashType": "sha256"
+}
