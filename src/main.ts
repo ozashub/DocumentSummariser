@@ -2,7 +2,7 @@ import { DocumentParser } from './parsing/documentParser.js';
 import { DocumentSummariser } from './ai/documentSummariser.ts';
 
 async function main() {
-  const sourceFile = './test_data/doc.pdf';
+  const sourceFile = './test_data/11B1.pptx';
   const parsedMarkdownFile = 'output.md';
   const finalStudyGuide = 'study-guide.html';
 
@@ -13,7 +13,6 @@ async function main() {
     parsedMarkdownFile,
     finalStudyGuide,
   );
-
 }
 
 main();

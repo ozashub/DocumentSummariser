@@ -4,15 +4,12 @@ import {
   documentSummarisationInstructions,
   documentSummarisationPrompt,
 } from './prompt.js';
+import { StudyGuide } from '../rendering/componentTypes.ts';
+import { Render } from '../rendering/render.ts';
 
 export class DocumentSummariser {
-  public static saveToHTML(text: string, path: string): void {
-    const stripped = text
-      .replace(/^```html\s*/i, '')
-      .replace(/```\s*$/, '')
-      .trim();
-
-    fs.writeFileSync(path, stripped, 'utf-8');
+  public static saveToHTML(html: string, path: string): void {
+    fs.writeFileSync(path, html, 'utf-8');
     console.log(`Successfully saved to HTML. Output: ${path}`);
   }
 
@@ -36,6 +33,15 @@ export class DocumentSummariser {
       return;
     }
 
-    this.saveToHTML(output, outputPath);
+    const cleanJson = output
+      .replace(/^```json\s*/i, '')
+      .replace(/```\s*$/, '')
+      .trim();
+
+    const parsed = JSON.parse(cleanJson) as StudyGuide;
+
+    const html = Render.renderStudyGuide(parsed);
+
+    this.saveToHTML(html, outputPath);
   }
 }

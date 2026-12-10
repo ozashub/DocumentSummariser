@@ -18,4 +18,4 @@ export const DEFAULT_PARSE_CONFIG = {
   input_options: {
     presentation: { out_of_bounds_content: true },
   },
-} satisfies Omit<Parsing.ParsingCreateParams, 'file_id'> & { expand: string[] }; // got this line
+} satisfies Omit<Parsing.ParsingCreateParams, 'file_id'> & { expand: string[] }; 
