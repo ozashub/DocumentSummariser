@@ -1,1 +1,21 @@
-.vscode/ghostcode-session.json
+# Dependencies
+node_modules/
+
+# Secrets & Environment Variables (CRITICAL: Protects your OpenAI & LlamaCloud keys)
+.env
+.env.*
+
+# Build Output
+dist/
+
+# Generated Study Outputs & Temp Files
+output.md
+*.html
+
+# Optional: Ignore local test documents if they contain private/copyrighted notes
+test_data/
+
+# OS & Editor Noise
+.DS_Store
+Thumbs.db
+*.log

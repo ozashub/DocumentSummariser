@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-10T12:50:42.311Z",
+  "updatedAt": "2026-12-10T13:06:17.296Z",
+  "ghostBlocks": [],
+  "ghostFiles": [],
+  "chatMessages": [
+    {
+      "role": "assistant",
+      "content": "TraceCode is connected to your local router. Ask about ghost code, or request a new ghost suggestion.",
+      "createdAt": "2026-12-10T12:50:42.311Z"
+    }
+  ],
+  "uiState": {
+    "chatPanelOpen": false
+  }
+}
