@@ -10,7 +10,6 @@ export class DocumentParser {
     config = DEFAULT_PARSE_CONFIG,
   ): Promise<string> {
     function getFileName(filePath: string): string {
-      // Splits by both forward slashes (/) and backslashes (\) for Windows/Mac/Web compatibility
       return filePath.split(/[/\\]/).pop() ?? '';
     }
 
