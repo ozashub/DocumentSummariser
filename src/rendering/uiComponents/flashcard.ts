@@ -1,13 +1,13 @@
 import { FlashcardComponent } from '../componentTypes.ts';
 import { escapeHtml } from '../escapeHTML.ts';
 
-export function renderFlashcard(c: FlashcardComponent): string {
+export function renderFlashcard(component: FlashcardComponent): string {
   return `
     <details class="component flashcard">
-      <summary><span class="component-label">Flashcard</span><br>${escapeHtml(c.front)}</summary>
+      <summary><span class="component-label">Flashcard</span><br>${escapeHtml(component.front)}</summary>
       <div class="card-back">
-        <p><strong>Answer:</strong> ${escapeHtml(c.back)}</p>
-        <p>${escapeHtml(c.explanation)}</p>
+        <p><strong>Answer:</strong> ${escapeHtml(component.back)}</p>
+        <p>${escapeHtml(component.explanation)}</p>
       </div>
     </details>
   `;

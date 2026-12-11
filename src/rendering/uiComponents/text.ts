@@ -1,6 +1,6 @@
 import { TextComponent } from '../componentTypes.ts';
 import { escapeHtml } from '../escapeHTML.ts';
 
-export function renderText(c: TextComponent): string {
-  return `<p class="component text">${escapeHtml(c.content)}</p>`;
+export function renderText(component: TextComponent): string {
+  return `<p class="component text">${escapeHtml(component.content)}</p>`;
 }
