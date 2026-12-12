@@ -10,13 +10,35 @@ export class AI {
   public static aiModel = 'gpt-6.2-sol';
 
   public static async prompt(
-    path: string,
+    path: string | string[],
     userPrompt: string,
     instructions?: string,
   ): Promise<string> {
-    const file = await this.client.files.create({
-      file: fs.createReadStream(path),
-      purpose: 'user_data',
+    let paths: string[];
+
+    if (Array.isArray(path)) {
+      paths = path;
+    } else {
+      paths = [path];
+    }
+
+    const content: any[] = [];
+
+    for (const filePath of paths) {
+      const file = await this.client.files.create({
+        file: fs.createReadStream(filePath),
+        purpose: 'user_data',
+      });
+
+      content.push({
+        type: 'input_file',
+        file_id: file.id,
+      });
+    }
+
+    content.push({
+      type: 'input_text',
+      text: userPrompt,
     });
 
     const response = await this.client.responses.create({
@@ -25,16 +47,7 @@ export class AI {
       input: [
         {
           role: 'user',
-          content: [
-            {
-              type: 'input_file',
-              file_id: file.id,
-            },
-            {
-              type: 'input_text',
-              text: userPrompt,
-            },
-          ],
+          content,
         },
       ],
     });

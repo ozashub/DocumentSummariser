@@ -1,23 +1,29 @@
 import { QuestionComponent } from '../componentTypes.ts';
-import { escapeHtml } from '../escapeHTML.ts';
+import { escapeHtml } from '../escapeHtml.ts';
+import { renderHints } from './hints.ts';
+
+const modeNames: Record<QuestionComponent['mode'], string> = {
+  recall: 'Remember',
+  explain: 'Explain',
+  predict: 'Predict',
+  apply: 'Use it',
+  diagnose: 'Find the problem',
+  compare: 'Compare',
+  spot_error: 'Spot the mistake',
+};
 
 export function renderQuestion(component: QuestionComponent): string {
-  const hintsHtml = component.hints.length
-    ? `<details><summary>Hints (${component.hints.length})</summary><div class="details-content"><ul>${component.hints.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul></div></details>`
-    : '';
-
   return `
-    <div class="component question">
-      <span class="component-label">${component.mode.replace('_', ' ')}</span>
-      <p class="question-prompt">${escapeHtml(component.prompt)}</p>
-      ${hintsHtml}
-      <details>
-        <summary>Reveal answer</summary>
-        <div class="details-content">
-          <p><strong>Answer:</strong> ${escapeHtml(component.expectedAnswer)}</p>
-          <p><strong>Why:</strong> ${escapeHtml(component.explanation)}</p>
+    <div class="check">
+      <p class="check-kind">Check: ${modeNames[component.mode]}</p>
+      <p class="check-prompt">${escapeHtml(component.prompt)}</p>
+      ${renderHints(component.hints)}
+      <details class="reveal">
+        <summary>Show answer</summary>
+        <div class="reveal-body">
+          <p class="answer">${escapeHtml(component.expectedAnswer)}</p>
+          <p>${escapeHtml(component.explanation)}</p>
         </div>
       </details>
-    </div>
-  `;
+    </div>`;
 }

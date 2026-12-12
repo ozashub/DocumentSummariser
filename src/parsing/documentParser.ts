@@ -1,28 +1,38 @@
 import LlamaCloud from '@llamaindex/llama-cloud';
 import fs from 'fs';
+import path from 'path';
 import { DEFAULT_PARSE_CONFIG } from './parseConfig.ts';
 
 export class DocumentParser {
   private static client = new LlamaCloud();
 
+  private static getFileName(filePath: string): string {
+    return path.basename(filePath);
+  }
+
   public static async parseDocument(
-    path: string,
+    filePath: string | string[],
     config = DEFAULT_PARSE_CONFIG,
-  ): Promise<string> {
-    function getFileName(filePath: string): string {
-      return filePath.split(/[/\\]/).pop() ?? '';
+  ): Promise<string | string[]> {
+    if (Array.isArray(filePath)) {
+      return Promise.all(
+        filePath.map((item) => DocumentParser.uploadFile(item, config)),
+      );
     }
 
-    const fileStream = fs.createReadStream(path);
+    return DocumentParser.uploadFile(filePath, config);
+  }
 
-    console.log(`File stream created: ${JSON.stringify(fileStream)}\n`);
+  private static async uploadFile(path: string, config = DEFAULT_PARSE_CONFIG) {
+    const fileName = this.getFileName(path);
+    const fileStream = fs.createReadStream(path);
 
     const uploadedFile = await this.client.files.create({
       file: fileStream,
       purpose: 'parse',
     });
 
-    console.log(`Parsing ${getFileName(path)}...`);
+    console.log(`Parsing ${fileName}...`);
 
     const response = await this.client.parsing.parse({
       file_id: uploadedFile.id,
@@ -30,7 +40,8 @@ export class DocumentParser {
     });
 
     if (!response.markdown_full) {
-      throw new Error('Document parsed empty.');
+      console.log(`Document parsed empty: ${fileName}`);
+      return '';
     }
 
     const extraNotes: string[] = [];
@@ -51,8 +62,43 @@ export class DocumentParser {
     return response.markdown_full;
   }
 
-  public static saveDocument(content: string, outputPath: string): void {
-    console.log('Writing file...');
-    fs.writeFileSync(outputPath, content, 'utf-8');
+  public static async saveDocument(
+    content: string | string[],
+    outputPath: string | string[],
+  ): Promise<void> {
+    const contentIsArray = Array.isArray(content);
+    const pathIsArray = Array.isArray(outputPath);
+
+    if (contentIsArray && pathIsArray) {
+      if (content.length !== outputPath.length) {
+        console.error(
+          'Content and outputPath arrays must have the same length.',
+        );
+        return;
+      }
+
+      await Promise.all(
+        content.map((item, index) => {
+          const targetPath = outputPath[index];
+          if (targetPath === undefined) {
+            console.error(`Missing outputPath at index ${index}.`);
+            return Promise.resolve();
+          }
+          return DocumentParser.saveDocument(item, targetPath);
+        }),
+      );
+      return;
+    }
+
+    if (contentIsArray || pathIsArray) {
+      console.error(
+        'Both content and outputPath must either be arrays or single strings.',
+      );
+      return;
+    }
+
+    console.log(`Writing file to ${outputPath}...`);
+    await fs.promises.mkdir(path.dirname(outputPath), { recursive: true });
+    await fs.promises.writeFile(outputPath, content, 'utf-8');
   }
 }

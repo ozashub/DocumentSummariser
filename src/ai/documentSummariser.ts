@@ -14,22 +14,33 @@ export class DocumentSummariser {
   }
 
   public static async summariseDocument(
-    inputPath: string,
+    inputPath: string | string[],
     outputPath: string,
   ): Promise<void> {
-    if (!fs.existsSync(inputPath)) {
-      console.log(`Parsed input file not found: ${inputPath}`);
-      return;
+    let paths: string[];
+
+    if (Array.isArray(inputPath)) {
+      paths = inputPath;
+    } else {
+      paths = [inputPath];
     }
-    console.log(`Sending parsed document to: ${AI.aiModel}`);
+
+    for (const path of paths) {
+      if (!fs.existsSync(path)) {
+        console.log(`Parsed input file not found: ${path}`);
+        return;
+      }
+    }
+
+    console.log(`Sending ${paths.length} parsed document(s) to: ${AI.aiModel}`);
     const output = await AI.prompt(
-      inputPath,
+      paths,
       documentSummarisationPrompt,
       documentSummarisationInstructions,
     );
 
     if (!output) {
-      console.error('Output missing; Function summariseDocument');
+      console.log('Output missing; Function summariseDocument');
       return;
     }
 

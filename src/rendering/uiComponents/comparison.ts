@@ -1,22 +1,21 @@
 import { ComparisonComponent } from '../componentTypes.ts';
-import { escapeHtml } from '../escapeHTML.ts';
+import { escapeHtml } from '../escapeHtml.ts';
 
 export function renderComparison(component: ComparisonComponent): string {
-  const rows = component.items
+  const items = component.items
     .map(
-      (item) =>
-        `<tr><th scope="row">${escapeHtml(item.name)}</th><td>${escapeHtml(item.description)}</td></tr>`,
+      (item) => `
+        <div class="compare-item">
+          <dt>${escapeHtml(item.name)}</dt>
+          <dd>${escapeHtml(item.description)}</dd>
+        </div>`,
     )
     .join('');
 
   return `
-    <div class="component comparison">
-      <h4>${escapeHtml(component.title)}</h4>
-      <table class="comparison-table">
-        <thead><tr><th scope="col">Concept</th><th scope="col">What it means</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <p class="takeaway"><strong>Takeaway:</strong> ${escapeHtml(component.takeaway)}</p>
-    </div>
-  `;
+    <div class="compare">
+      <h3>${escapeHtml(component.title)}</h3>
+      <dl class="compare-grid">${items}</dl>
+      <p class="takeaway"><strong>The difference:</strong> <span class="mark">${escapeHtml(component.takeaway)}</span></p>
+    </div>`;
 }
