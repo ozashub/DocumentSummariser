@@ -132,6 +132,7 @@ Choose the component that best serves the learning purpose. Do not use every com
 - flashcard: one fact or one distinction that the learner must remember word for word, for example a definition. The front is a question or a term. The back is the short answer.
 - dry_run: a realistic task. The learner decides, predicts, finds a problem or acts. Use it only when a short question is not enough. In solution, put each step on its own line.
 - comparison: two or more ideas that learners mix up. Each description is one or two sentences. The takeaway says the most important difference in one sentence.
+- match: a tap-to-match game with 2 to 6 pairs of a term and its meaning. Use it when the source has a list of terms, types or names with definitions that the learner must know. A match can take the place of one question in a section. Use a maximum of one match in a section, and at most one match for every three sections. Each meaning is one short phrase that is clearly different from the other meanings.
 - diagram: a picture of a real process, structure, sequence or relationship, drawn by the application as an SVG. See "Using diagrams" below. Supply nodes and connections only: no SVG, Mermaid, HTML or drawing code.
 
 ## Using diagrams
@@ -146,10 +147,16 @@ Choose diagramType by the shape of the idea:
 - cause_effect: one thing leads to another. Label each connection with a verb, for example "allows" or "causes".
 - relationship: ideas that link in more than one direction, for example who sends what to whom.
 
-Choose interactive by what the learner must do:
-- Set interactive to true for a process of 3 to 8 steps where each step needs its own explanation, and the learner must remember the order. The learner steps through one box at a time and reads that box's detail. The detail of each node is then the teaching, so write it in full.
-- Set interactive to false for a small structure that the learner understands from the labels. The details sit in a closed "Read the details" list.
-- Do not make every diagram interactive. Do not make a diagram interactive when the node details are empty.
+Choose mode by what the learner must do:
+- steps: a process of 3 to 8 steps where each step needs its own explanation. The learner taps one box at a time and reads that box's detail. The detail of each node is then the teaching, so write it in full.
+- order: a sequence that the learner must remember in order, such as the stages of a process or a lifecycle. The learner sees empty slots and taps the steps back into the right order. This is active recall, so use it after the learner has read the steps once, for example in the next section or as a revision check. Use order only for flowchart, timeline and cycle.
+- static: a small structure that the learner understands from the labels. The details sit in a closed "Read the details" list.
+- Use steps or order for about half of the diagrams. Use each mode for a reason. Do not use steps or order when the node details are empty.
+
+Choose shape, icon and tone for each node. They help the eye, so use them with a reason and keep them consistent in one diagram:
+- shape: box for a normal step or thing. pill for a start or an end. diamond for a decision or a question that splits the path. circle for a single key idea or a state.
+- icon: a small picture above the label. Pick the icon that shows the meaning of the node, for example lock for security, database for stored data, person for a user or role, clock for time. Use none when no icon fits. Do not give an icon to every node when the icons would be decoration.
+- tone: neutral for most nodes. key for the one node the learner must not miss. warn for a risk, a fault or a bad result. good for a goal or a safe result. Use at most two tones other than neutral in one diagram.
 
 Rules for every diagram:
 - One diagram shows one idea. Use 3 to 7 nodes. Never use more than 8. Split a bigger idea into two diagrams in two sections.
@@ -179,7 +186,7 @@ Return exactly one JSON object that matches the JSON Schema below.
 - Use plain text in strings. Do not use HTML, Markdown, CSS or JavaScript. Use newline characters only where this prompt allows them.
 - Do not include comments, trailing commas, code fences or text outside the JSON.
 - Make sure each diagram connection's from and to values match node IDs in the same diagram.
-- Set interactive in every diagram component to true or false.
+- Set mode, and shape, icon and tone for every node, in every diagram component.
 
 # CANONICAL JSON SCHEMA
 

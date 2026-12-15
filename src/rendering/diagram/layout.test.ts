@@ -1,12 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DiagramLayout, type Box } from './layout.ts';
+import type { DiagramComponent } from '../componentTypes.ts';
 
-const nodes = (n: number) =>
+type Node = DiagramComponent['nodes'][number];
+
+const nodes = (n: number, extra: Partial<Node> = {}): Node[] =>
   Array.from({ length: n }, (_, i) => ({
     id: `n${i}`,
     label: `Step number ${i}`,
     detail: '',
+    shape: 'box',
+    icon: 'none',
+    tone: 'neutral',
+    ...extra,
   }));
 
 const chain = (n: number) =>
@@ -45,18 +52,37 @@ test('a hierarchy puts children side by side under the parent', () => {
   assert.ok(boxes[1]!.y > boxes[0]!.y);
 });
 
-for (const n of [1, 2, 3, 4, 6, 8]) {
-  test(`a ring of ${n} nodes does not overlap and fits its canvas`, () => {
-    const layout = DiagramLayout.layout('cycle', nodes(n), chain(n));
-    for (const b of layout.boxes) {
-      assert.ok(b.x >= 0 && b.y >= 0);
-      assert.ok(b.x + b.w <= layout.width && b.y + b.h <= layout.height);
-    }
-    for (let i = 0; i < n; i++)
-      for (let j = i + 1; j < n; j++)
-        assert.ok(!overlaps(layout.boxes[i]!, layout.boxes[j]!));
-  });
+for (const shape of ['box', 'circle', 'diamond'] as const) {
+  for (const n of [1, 2, 3, 4, 6, 8]) {
+    test(`a ring of ${n} ${shape} nodes does not overlap and fits its canvas`, () => {
+      const layout = DiagramLayout.layout(
+        'cycle',
+        nodes(n, { shape, icon: 'lock' }),
+        chain(n),
+      );
+      for (const b of layout.boxes) {
+        assert.ok(b.x >= 0 && b.y >= 0);
+        assert.ok(b.x + b.w <= layout.width && b.y + b.h <= layout.height);
+      }
+      for (let i = 0; i < n; i++)
+        for (let j = i + 1; j < n; j++)
+          assert.ok(!overlaps(layout.boxes[i]!, layout.boxes[j]!));
+    });
+  }
 }
+
+test('an icon makes the box taller and a circle stays round', () => {
+  const plain = DiagramLayout.layout('flowchart', nodes(1), []).boxes[0]!;
+  const icon = DiagramLayout.layout('flowchart', nodes(1, { icon: 'key' }), [])
+    .boxes[0]!;
+  const circle = DiagramLayout.layout(
+    'flowchart',
+    nodes(1, { shape: 'circle' }),
+    [],
+  ).boxes[0]!;
+  assert.equal(icon.h, plain.h + DiagramLayout.ICON_H);
+  assert.equal(circle.w, circle.h);
+});
 
 test('links to unknown nodes and self links are dropped', () => {
   const links = [
@@ -76,14 +102,14 @@ test('a cycle in the links still gives a finite layout', () => {
   assert.ok(Number.isFinite(height) && height > 0);
 });
 
-test('a ring edge starts on the border of its source box', () => {
-  const { boxes, edges } = DiagramLayout.layout('cycle', nodes(4), chain(4));
+test('a ring edge leaves a circle on its border', () => {
+  const { boxes, edges } = DiagramLayout.layout(
+    'cycle',
+    nodes(4, { shape: 'circle' }),
+    chain(4),
+  );
   const a = boxes[0]!;
   const [x, y] = edges[0]!.path.slice(1).split(' L')[0]!.split(' ').map(Number);
-  const onBorder =
-    Math.abs(x! - a.x) < 0.01 ||
-    Math.abs(x! - (a.x + a.w)) < 0.01 ||
-    Math.abs(y! - a.y) < 0.01 ||
-    Math.abs(y! - (a.y + a.h)) < 0.01;
-  assert.ok(onBorder);
+  const dist = Math.hypot(x! - (a.x + a.w / 2), y! - (a.y + a.h / 2));
+  assert.ok(Math.abs(dist - a.w / 2) < 0.01);
 });

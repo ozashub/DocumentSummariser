@@ -1,5 +1,6 @@
 import { DiagramComponent } from '../componentTypes.ts';
 import { escapeHtml } from '../escapeHtml.ts';
+import { DiagramIcons } from '../diagram/icons.ts';
 import { DiagramLayout, type Box, type Layout } from '../diagram/layout.ts';
 
 export class DiagramView {
@@ -9,24 +10,60 @@ export class DiagramView {
     DiagramComponent['diagramType']
   > = new Set(['flowchart', 'timeline', 'cycle']);
 
+  // The order game needs a sequence, so other shapes of diagram fall back to stepping through.
+  private static modeOf(component: DiagramComponent) {
+    if (
+      component.mode === 'order' &&
+      !this.numbered.has(component.diagramType)
+    ) {
+      return 'steps';
+    }
+
+    return component.mode;
+  }
+
+  private static renderShape(box: Box): string {
+    if (box.shape === 'circle') {
+      return `<circle class="vn-shape" cx="${box.x + box.w / 2}" cy="${box.y + box.h / 2}" r="${box.w / 2}"/>`;
+    }
+
+    if (box.shape === 'diamond') {
+      const { x, y, w, h } = box;
+      return `<polygon class="vn-shape" points="${x + w / 2},${y} ${x + w},${y + h / 2} ${x + w / 2},${y + h} ${x},${y + h / 2}"/>`;
+    }
+
+    const radius = box.shape === 'pill' ? box.h / 2 : 9;
+    return `<rect class="vn-shape" x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="${radius}"/>`;
+  }
+
   private static renderBox(
     box: Box,
     layout: Layout,
     component: DiagramComponent,
+    mode: string,
   ): string {
     const label = component.nodes[box.index]!.label;
-    const textX = box.x + box.w / 2;
-    const firstLineY = box.y + 27;
+    const centreX = box.x + box.w / 2;
+    const contentTop =
+      box.y +
+      (box.h - box.iconHeight - box.lines.length * DiagramLayout.LINE_H) / 2;
     const lines = box.lines
       .map(
         (line, i) =>
-          `<tspan x="${textX}" y="${firstLineY + i * 20}">${escapeHtml(line)}</tspan>`,
+          `<tspan x="${centreX}" y="${contentTop + box.iconHeight + 15 + i * DiagramLayout.LINE_H}">${escapeHtml(line)}</tspan>`,
       )
       .join('');
 
+    let icon = '';
+    if (box.icon !== 'none') {
+      icon = `<g class="vn-icon" transform="translate(${centreX - 11} ${contentTop}) scale(0.92)">${DiagramIcons.markup(box.icon)}</g>`;
+    }
+
     let badge = '';
     if (this.numbered.has(component.diagramType)) {
-      badge = `<circle class="vn-badge" cx="${box.x}" cy="${box.y}" r="12"/><text class="vn-num" x="${box.x}" y="${box.y + 5}" text-anchor="middle">${box.index + 1}</text>`;
+      const roundShape = box.shape === 'circle' || box.shape === 'diamond';
+      const badgeY = roundShape ? box.y + box.h / 2 : box.y;
+      badge = `<circle class="vn-badge" cx="${box.x}" cy="${badgeY}" r="12"/><text class="vn-num" x="${box.x}" y="${badgeY + 5}" text-anchor="middle">${box.index + 1}</text>`;
     }
 
     let dot = '';
@@ -35,11 +72,11 @@ export class DiagramView {
     }
 
     let attrs = '';
-    if (component.interactive) {
+    if (mode === 'steps') {
       attrs = ` role="button" tabindex="0" aria-label="${escapeHtml(label)}. Show details"`;
     }
 
-    return `<g class="vn" data-node="${box.index}"${attrs}>${dot}<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="9"/><text text-anchor="middle">${lines}</text>${badge}</g>`;
+    return `<g class="vn vn-${box.shape} tone-${box.tone}" data-node="${box.index}"${attrs}>${dot}${this.renderShape(box)}${icon}<text class="vn-label" text-anchor="middle">${lines}</text>${badge}</g>`;
   }
 
   private static renderEdges(
@@ -67,12 +104,14 @@ export class DiagramView {
     layout: Layout,
     component: DiagramComponent,
     markerId: string,
+    mode: string,
   ): string {
     const boxes = layout.boxes
-      .map((box) => this.renderBox(box, layout, component))
+      .map((box) => this.renderBox(box, layout, component, mode))
       .join('');
+    const maxWidth = Math.round(layout.width * 1.3);
 
-    return `<svg class="vis-svg" viewBox="0 0 ${layout.width} ${layout.height}" style="max-width:${layout.width}px" role="img" aria-labelledby="${markerId}-t ${markerId}-d" xmlns="http://www.w3.org/2000/svg">
+    return `<svg class="vis-svg" viewBox="0 0 ${layout.width} ${layout.height}" style="max-width:${maxWidth}px" role="img" aria-labelledby="${markerId}-t ${markerId}-d" xmlns="http://www.w3.org/2000/svg">
       <title id="${markerId}-t">${escapeHtml(component.title)}</title>
       <desc id="${markerId}-d">${escapeHtml(component.description)}</desc>
       <defs><marker id="${markerId}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ve-head"/></marker></defs>
@@ -81,7 +120,10 @@ export class DiagramView {
   }
 
   // Every step is a plain list. The script hides it and shows one step at a time instead.
-  private static renderDetails(component: DiagramComponent): string {
+  private static renderDetails(
+    component: DiagramComponent,
+    mode: string,
+  ): string {
     const items = component.nodes
       .map((node) => {
         const detail = node.detail ? `: ${escapeHtml(node.detail)}` : '';
@@ -89,11 +131,19 @@ export class DiagramView {
       })
       .join('');
 
-    if (!component.interactive) {
+    if (mode === 'static') {
       return `<details class="reveal vis-more"><summary>Read the details</summary><ol class="vis-details">${items}</ol></details>`;
     }
 
-    return `<ol class="vis-details" data-vis-details>${items}</ol>
+    const list = `<ol class="vis-details" data-vis-details>${items}</ol>`;
+
+    if (mode === 'order') {
+      return `${list}
+      <p class="vis-msg" data-vis-msg aria-live="polite" hidden></p>
+      <div class="vis-tray" data-vis-tray hidden></div>`;
+    }
+
+    return `${list}
       <div class="vis-panel" data-vis-panel hidden aria-live="polite"></div>
       <div class="vis-controls" data-vis-controls hidden>
         <button type="button" data-vis-prev>Back</button>
@@ -104,27 +154,30 @@ export class DiagramView {
   public static render(component: DiagramComponent): string {
     if (component.nodes.length === 0) return '';
 
+    const mode = this.modeOf(component);
     const layout = DiagramLayout.layout(
       component.diagramType,
       component.nodes,
       component.connections,
     );
     const markerId = `arrow-${++this.count}`;
-    let hint = '';
-    if (component.interactive) {
-      hint =
-        '<p class="vis-hint" data-vis-hint hidden>Tap a box, or use the buttons, to go one step at a time.</p>';
-    }
+    const hints = {
+      static: '',
+      steps: 'Tap a box, or use the buttons, to go one step at a time.',
+      order: 'Put the steps in order. Tap the step that comes first.',
+    };
+    const hint = hints[mode];
+    const modeAttr = mode === 'static' ? '' : ` data-vis-mode="${mode}"`;
 
     return `
-    <figure class="vis diagram-${component.diagramType}"${component.interactive ? ' data-vis-interactive' : ''}>
+    <figure class="vis diagram-${component.diagramType}"${modeAttr}>
       <figcaption>
         <h3>${escapeHtml(component.title)}</h3>
         <p>${escapeHtml(component.description)}</p>
-        ${hint}
+        ${hint ? `<p class="vis-hint" data-vis-hint hidden>${hint}</p>` : ''}
       </figcaption>
-      <div class="vis-frame">${this.renderSvg(layout, component, markerId)}</div>
-      ${this.renderDetails(component)}
+      <div class="vis-frame">${this.renderSvg(layout, component, markerId, mode)}</div>
+      ${this.renderDetails(component, mode)}
     </figure>`;
   }
 }

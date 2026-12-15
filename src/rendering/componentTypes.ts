@@ -1,3 +1,5 @@
+import type { DiagramIconName } from './diagram/icons.ts';
+
 export type TextComponent = {
   type: 'text';
   content: string;
@@ -62,18 +64,30 @@ export type DiagramComponent = {
     | 'hierarchy'
     | 'relationship'
     | 'cause_effect';
-  interactive: boolean;
+  mode: 'static' | 'steps' | 'order';
   title: string;
   description: string;
   nodes: Array<{
     id: string;
     label: string;
     detail: string;
+    shape: 'box' | 'pill' | 'circle' | 'diamond';
+    icon: DiagramIconName | 'none';
+    tone: 'neutral' | 'key' | 'warn' | 'good';
   }>;
   connections: Array<{
     from: string;
     to: string;
     label: string;
+  }>;
+};
+
+export type MatchComponent = {
+  type: 'match';
+  title: string;
+  pairs: Array<{
+    term: string;
+    meaning: string;
   }>;
 };
 
@@ -84,7 +98,8 @@ export type LearningComponent =
   | FlashcardComponent
   | DryRunComponent
   | ComparisonComponent
-  | DiagramComponent;
+  | DiagramComponent
+  | MatchComponent;
 
 export interface StudySection {
   title: string;

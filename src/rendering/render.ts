@@ -15,6 +15,9 @@ import { renderFlashcard } from './uiComponents/flashcard.ts';
 import { renderDryRun } from './uiComponents/dryRun.ts';
 import { renderComparison } from './uiComponents/comparison.ts';
 import { DiagramView } from './uiComponents/diagram.ts';
+import { MatchView } from './uiComponents/match.ts';
+import { matchScript } from './diagram/matchScript.ts';
+import { matchStyles } from './diagram/matchStyles.ts';
 
 export class Render {
   public static readingWPM = 180;
@@ -37,6 +40,8 @@ export class Render {
         return renderComparison(component);
       case 'diagram':
         return DiagramView.render(component);
+      case 'match':
+        return MatchView.render(component);
     }
   }
 
@@ -70,6 +75,11 @@ export class Render {
           component.takeaway,
           ...component.items.flatMap((item) => [item.name, item.description]),
         ];
+      case 'match':
+        return [
+          component.title,
+          ...component.pairs.flatMap((pair) => [pair.term, pair.meaning]),
+        ];
       case 'diagram':
         return [
           component.title,
@@ -95,7 +105,7 @@ export class Render {
         wordCount += this.countWords(text);
       }
 
-      if (component.type === 'question') {
+      if (component.type === 'question' || component.type === 'match') {
         questionCount++;
       }
 
@@ -229,7 +239,7 @@ export class Render {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" />
-  <style>${guideStyles}${diagramStyles}</style>
+  <style>${guideStyles}${diagramStyles}${matchStyles}</style>
 </head>
 <body>
   <a class="skip" href="#part-1">Skip to part 1</a>
@@ -268,7 +278,7 @@ export class Render {
     </main>
   </div>
 
-  <script>${guideScript}${diagramScript}</script>
+  <script>${guideScript}${diagramScript}${matchScript}</script>
 </body>
 </html>`;
   }

@@ -1,3 +1,5 @@
+import { DiagramIcons } from './diagram/icons.ts';
+
 export const outputJson = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
   $id: 'https://example.invalid/schemas/study-guide-v1.json',
@@ -44,6 +46,7 @@ export const outputJson = {
                 { $ref: '#/$defs/dryRun' },
                 { $ref: '#/$defs/comparison' },
                 { $ref: '#/$defs/diagram' },
+                { $ref: '#/$defs/match' },
               ],
             },
           },
@@ -189,7 +192,7 @@ export const outputJson = {
       required: [
         'type',
         'diagramType',
-        'interactive',
+        'mode',
         'title',
         'description',
         'nodes',
@@ -207,7 +210,7 @@ export const outputJson = {
             'cause_effect',
           ],
         },
-        interactive: { type: 'boolean' },
+        mode: { enum: ['static', 'steps', 'order'] },
         title: { type: 'string' },
         description: { type: 'string' },
         nodes: {
@@ -216,11 +219,14 @@ export const outputJson = {
           items: {
             type: 'object',
             additionalProperties: false,
-            required: ['id', 'label', 'detail'],
+            required: ['id', 'label', 'detail', 'shape', 'icon', 'tone'],
             properties: {
               id: { type: 'string' },
               label: { type: 'string' },
               detail: { type: 'string' },
+              shape: { enum: ['box', 'pill', 'circle', 'diamond'] },
+              icon: { enum: ['none', ...DiagramIcons.names] },
+              tone: { enum: ['neutral', 'key', 'warn', 'good'] },
             },
           },
         },
@@ -234,6 +240,29 @@ export const outputJson = {
               from: { type: 'string' },
               to: { type: 'string' },
               label: { type: 'string' },
+            },
+          },
+        },
+      },
+    },
+    match: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['type', 'title', 'pairs'],
+      properties: {
+        type: { const: 'match' },
+        title: { type: 'string' },
+        pairs: {
+          type: 'array',
+          minItems: 2,
+          maxItems: 6,
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['term', 'meaning'],
+            properties: {
+              term: { type: 'string' },
+              meaning: { type: 'string' },
             },
           },
         },
