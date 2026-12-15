@@ -1,14 +1,24 @@
 import { DocumentParser } from './parsing/documentParser.js';
 import { DocumentSummariser } from './ai/documentSummariser.ts';
+import { CLI } from './cli.js';
+import { Usage } from './ai/usage.js';
 
-const sourceFiles = './test_data/11B1.pptx';
-const parsedMarkdownFiles = './test_data/11B1.md';
-const finalStudyGuide = 'study-guide.html';
+const sourceFiles = await CLI.getFiles();
 
-const parsedMarkdown = await DocumentParser.parseDocument(sourceFiles);
-await DocumentParser.saveDocument(parsedMarkdown, parsedMarkdownFiles);
+if (sourceFiles) {
+  const startedAt = performance.now();
+  const finalStudyGuide = 'study-guide.html';
 
-const html = await DocumentSummariser.summariseDocument(parsedMarkdown);
-if (html) {
-  DocumentSummariser.saveToHTML(html, finalStudyGuide);
+  const parsedMarkdown = await DocumentParser.parseDocument(sourceFiles);
+
+  const html = await DocumentSummariser.summariseDocument(parsedMarkdown);
+  if (html) {
+    DocumentSummariser.saveToHTML(html, finalStudyGuide);
+  }
+
+  console.log(
+    `Total time: ${Usage.formatDuration(performance.now() - startedAt)}`,
+  );
+} else {
+  console.log('No files selected.');
 }

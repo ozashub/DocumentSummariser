@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { AI } from './openAI.js';
+import { Usage } from './usage.js';
 import {
   documentSummarisationInstructions,
   documentSummarisationPrompt,
@@ -14,17 +15,17 @@ export class DocumentSummariser {
   }
 
   public static async summariseDocument(
-    markdown: string | string[],
+    data: string | string[],
   ): Promise<string> {
-    const source = Array.isArray(markdown)
-      ? markdown.join('\n\n---\n\n')
-      : markdown;
+    const source = Array.isArray(data) ? data.join('\n\n---\n\n') : data;
 
     console.log(`Sending parsed document(s) to: ${AI.aiModel}`);
-    const output = await AI.prompt(
+    const { text: output, usage } = await AI.prompt(
       `# SOURCE DOCUMENTS\n\n${source}\n\n${documentSummarisationPrompt}`,
       documentSummarisationInstructions,
     );
+
+    Usage.printUsage(usage);
 
     if (!output) {
       console.log('Output missing; Function summariseDocument');

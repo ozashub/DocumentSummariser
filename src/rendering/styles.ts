@@ -335,59 +335,6 @@ details[open] > summary::before { content: "\\2212"; }
 .compare-item dt { font-weight: 700; margin-bottom: 0.3rem; }
 .takeaway { line-height: 1.75; }
 
-/* Diagram */
-.diagram > * + * { margin-top: 1rem; }
-.flow { list-style: none; padding: 0; counter-reset: step; }
-.flow-node {
-  position: relative;
-  padding: 0 0 1.25rem 2.75rem;
-  counter-increment: step;
-}
-.flow-node::before {
-  content: counter(step);
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  background: var(--accent);
-  color: var(--bg);
-  border-radius: 50%;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-.flow-node:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: calc(0.95rem - 1px);
-  top: 2.1rem;
-  bottom: 0.2rem;
-  width: 2px;
-  background: var(--line);
-}
-.diagram-cycle .flow-node:last-child::after { content: none; }
-.flow-label { font-weight: 700; }
-.flow-link { margin-top: 0.35rem; color: var(--ink-soft); font-size: 0.95rem; }
-.node-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
-  gap: 0.75rem;
-  list-style: none;
-  padding: 0;
-}
-.node-grid .flow-node {
-  padding: 1rem;
-  background: var(--surface);
-  border-radius: 6px;
-}
-.node-grid .flow-node::before,
-.node-grid .flow-node::after { content: none; }
-.links-title { font-weight: 700; }
-.links { padding-left: 1.3rem; }
-.links li + li { margin-top: 0.35rem; }
-
 /* Tick-off */
 .done {
   display: flex;

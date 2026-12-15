@@ -62,6 +62,7 @@ export type DiagramComponent = {
     | 'hierarchy'
     | 'relationship'
     | 'cause_effect';
+  interactive: boolean;
   title: string;
   description: string;
   nodes: Array<{

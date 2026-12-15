@@ -3,22 +3,24 @@ import {
   StudyGuide,
   StudySection,
 } from './componentTypes.ts';
-import { escapeHtml } from './escapeHTML.ts';
+import { escapeHtml } from './escapeHtml.ts';
 import { guideStyles } from './styles.ts';
 import { guideScript } from './guideScript.ts';
+import { diagramStyles } from './diagram/diagramStyles.ts';
+import { diagramScript } from './diagram/diagramScript.ts';
 import { renderText } from './uiComponents/text.ts';
 import { renderCallout } from './uiComponents/callout.ts';
 import { renderQuestion } from './uiComponents/question.ts';
 import { renderFlashcard } from './uiComponents/flashcard.ts';
 import { renderDryRun } from './uiComponents/dryRun.ts';
 import { renderComparison } from './uiComponents/comparison.ts';
-import { renderDiagram } from './uiComponents/diagram.ts';
+import { DiagramView } from './uiComponents/diagram.ts';
 
 export class Render {
   public static readingWPM = 180;
   public static minsPerQuestion = 1;
   public static minsPerDryRun = 2;
-  
+
   private static renderComponent(component: LearningComponent): string {
     switch (component.type) {
       case 'text':
@@ -34,7 +36,7 @@ export class Render {
       case 'comparison':
         return renderComparison(component);
       case 'diagram':
-        return renderDiagram(component);
+        return DiagramView.render(component);
     }
   }
 
@@ -227,7 +229,7 @@ export class Render {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" />
-  <style>${guideStyles}</style>
+  <style>${guideStyles}${diagramStyles}</style>
 </head>
 <body>
   <a class="skip" href="#part-1">Skip to part 1</a>
@@ -266,7 +268,7 @@ export class Render {
     </main>
   </div>
 
-  <script>${guideScript}</script>
+  <script>${guideScript}${diagramScript}</script>
 </body>
 </html>`;
   }

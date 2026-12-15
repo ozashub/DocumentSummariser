@@ -189,6 +189,7 @@ export const outputJson = {
       required: [
         'type',
         'diagramType',
+        'interactive',
         'title',
         'description',
         'nodes',
@@ -206,6 +207,7 @@ export const outputJson = {
             'cause_effect',
           ],
         },
+        interactive: { type: 'boolean' },
         title: { type: 'string' },
         description: { type: 'string' },
         nodes: {
