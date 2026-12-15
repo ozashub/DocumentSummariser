@@ -1,4 +1,5 @@
 import { ComparisonComponent } from '../componentTypes.ts';
+import { InlineText } from '../inlineText.ts';
 import { escapeHtml } from '../escapeHtml.ts';
 
 export function renderComparison(component: ComparisonComponent): string {
@@ -7,7 +8,7 @@ export function renderComparison(component: ComparisonComponent): string {
       (item) => `
         <div class="compare-item">
           <dt>${escapeHtml(item.name)}</dt>
-          <dd>${escapeHtml(item.description)}</dd>
+          <dd>${InlineText.render(item.description)}</dd>
         </div>`,
     )
     .join('');
@@ -16,6 +17,6 @@ export function renderComparison(component: ComparisonComponent): string {
     <div class="compare">
       <h3>${escapeHtml(component.title)}</h3>
       <dl class="compare-grid">${items}</dl>
-      <p class="takeaway"><strong>The difference:</strong> <span class="mark">${escapeHtml(component.takeaway)}</span></p>
+      <p class="takeaway"><strong>The difference:</strong> <span class="mark">${InlineText.render(component.takeaway)}</span></p>
     </div>`;
 }

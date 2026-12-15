@@ -1,4 +1,5 @@
 import { QuestionComponent } from '../componentTypes.ts';
+import { InlineText } from '../inlineText.ts';
 import { escapeHtml } from '../escapeHtml.ts';
 import { renderHints } from './hints.ts';
 
@@ -16,13 +17,13 @@ export function renderQuestion(component: QuestionComponent): string {
   return `
     <div class="check">
       <p class="check-kind">Check: ${modeNames[component.mode]}</p>
-      <p class="check-prompt">${escapeHtml(component.prompt)}</p>
+      <p class="check-prompt">${InlineText.render(component.prompt)}</p>
       ${renderHints(component.hints)}
       <details class="reveal">
         <summary>Show answer</summary>
         <div class="reveal-body">
-          <p class="answer">${escapeHtml(component.expectedAnswer)}</p>
-          <p>${escapeHtml(component.explanation)}</p>
+          <p class="answer">${InlineText.render(component.expectedAnswer)}</p>
+          <p>${InlineText.render(component.explanation)}</p>
         </div>
       </details>
     </div>`;

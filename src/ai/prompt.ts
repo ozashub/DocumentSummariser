@@ -192,6 +192,24 @@ Rules for every guide:
 - glossary: only the technical terms that the guide uses. One plain sentence for each definition. Include every such term, however many there are.
 - revisionPlan: 3 or 4 items for a small source. For a large source, use one item for each group of sections, so the learner can revise the unit in order. Each task is one short instruction that takes 5 minutes or less.
 
+# 4A. EMPHASIS
+
+A page with no emphasis is a grey block. The learner cannot see what matters, loses interest and stops reading. Emphasis gives the eye a place to land. A learner who only skims the emphasised words must still get the main points.
+
+Mark emphasis inside any text string with these markers. Do not use any other markup.
+- **word**: bold, in the accent colour. Use it for the technical term, name, number or rule that the learner must remember. Bold a technical term where you first explain it.
+- ==phrase==: a yellow highlighter. Use it for the one thing in a section that the learner must not forget. Use a maximum of one in a section.
+- {good|phrase}: bold green. Use it for a correct action, a safe result or a pass.
+- {warn|phrase}: bold orange. Use it for a mistake, a risk or a fail.
+
+Rules for emphasis:
+- Emphasise one to three short items in a text component. Emphasise a maximum of five words in a row. Never emphasise a whole sentence.
+- Emphasis is for meaning, never for decoration. If everything is bold, nothing is. About one word in ten is the most you may emphasise.
+- Use the markers in text, callout content, question prompts and answers, explanations, flashcard backs, comparison descriptions, glossary definitions, dry run text, diagram node details and the overview. Do not use them in titles, labels, hints, learning objectives, purposes or revision checkpoints.
+- Do not put a marker inside another marker. Do not leave a marker open.
+- Use the same style for the same job all through the guide. For example, bold always means a key term, {warn|...} always means a mistake or a risk.
+- Example: Your **firewall** blocks unwanted traffic. ==A firewall does not stop a user who has a stolen password.== Always check the {warn|default rules} and keep {good|only the ports you need} open.
+
 # 5. COMPONENTS
 
 Choose the component that best serves the learning purpose. Do not use every component type in every section.
@@ -253,7 +271,7 @@ Return exactly one JSON object that matches the JSON Schema below.
 - Use empty arrays when a list has no entries. Do not leave out required properties.
 - Use finalChallenge: null when no fair final challenge is possible.
 - Use sourceLimitations: [] when there are no source problems to report.
-- Use plain text in strings. Do not use HTML, Markdown, CSS or JavaScript. Use newline characters only where this prompt allows them.
+- Use plain text in strings. Do not use HTML, CSS or JavaScript. The only markup allowed is the emphasis markers in "Emphasis" below. Use newline characters only where this prompt allows them.
 - Do not include comments, trailing commas, code fences or text outside the JSON.
 - Make sure each diagram connection's from and to values match node IDs in the same diagram.
 - Set mode, and shape, icon and tone for every node, in every diagram component.
@@ -288,6 +306,7 @@ Before you return the JSON, check these points silently. Fix any problem that yo
 6c. Where the source has a process, a cycle, a hierarchy or a cause and effect chain, a diagram shows it. No diagram has more than 8 nodes.
 7. Each answer says why it is correct.
 8. No sentence repeats an earlier sentence, praises the learner or fills space.
+8a. Each section has emphasis on its key terms. No sentence is emphasised from start to end.
 9. The JSON is valid and matches the schema.
 
 Return only the JSON object.`;

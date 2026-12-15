@@ -3,6 +3,7 @@ import {
   StudyGuide,
   StudySection,
 } from './componentTypes.ts';
+import { InlineText } from './inlineText.ts';
 import { escapeHtml } from './escapeHtml.ts';
 import { guideStyles } from './styles.ts';
 import { guideScript } from './guideScript.ts';
@@ -15,6 +16,7 @@ import { renderFlashcard } from './uiComponents/flashcard.ts';
 import { renderDryRun } from './uiComponents/dryRun.ts';
 import { renderComparison } from './uiComponents/comparison.ts';
 import { DiagramView } from './uiComponents/diagram.ts';
+import { inlineStyles } from './inlineStyles.ts';
 import { MatchView } from './uiComponents/match.ts';
 import { matchScript } from './diagram/matchScript.ts';
 import { matchStyles } from './diagram/matchStyles.ts';
@@ -165,7 +167,7 @@ export class Render {
         body: `<dl class="glossary">${guide.glossary
           .map(
             (g) =>
-              `<div><dt>${escapeHtml(g.term)}</dt><dd>${escapeHtml(g.definition)}</dd></div>`,
+              `<div><dt>${escapeHtml(g.term)}</dt><dd>${InlineText.render(g.definition)}</dd></div>`,
           )
           .join('')}</dl>`,
       });
@@ -178,7 +180,7 @@ export class Render {
         body: `<p class="part-goal">Short tasks that help you remember this later.</p><ol class="revision">${guide.revisionPlan
           .map(
             (r) =>
-              `<li><p class="revision-when">${escapeHtml(r.checkpoint)}</p><p>${escapeHtml(r.task)}</p></li>`,
+              `<li><p class="revision-when">${escapeHtml(r.checkpoint)}</p><p>${InlineText.render(r.task)}</p></li>`,
           )
           .join('')}</ol>`,
       });
@@ -189,7 +191,7 @@ export class Render {
         id: 'limits',
         name: 'Gaps in the source',
         body: `<p class="part-goal">This guide could not confirm these points. Ask your teacher.</p><ul class="limits">${guide.sourceLimitations
-          .map((l) => `<li>${escapeHtml(l)}</li>`)
+          .map((l) => `<li>${InlineText.render(l)}</li>`)
           .join('')}</ul>`,
       });
     }
@@ -239,7 +241,7 @@ export class Render {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" />
-  <style>${guideStyles}${diagramStyles}${matchStyles}</style>
+  <style>${guideStyles}${diagramStyles}${matchStyles}${inlineStyles}</style>
 </head>
 <body>
   <a class="skip" href="#part-1">Skip to part 1</a>
@@ -263,11 +265,11 @@ export class Render {
 
         <div class="short-version">
           <h2>The short version</h2>
-          <p>${escapeHtml(guide.overview)}</p>
+          <p>${InlineText.render(guide.overview)}</p>
         </div>
 
         <h2 class="goals-title">At the end, you can</h2>
-        <ul class="goals">${guide.learningObjectives.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}</ul>
+        <ul class="goals">${guide.learningObjectives.map((o) => `<li>${InlineText.render(o)}</li>`).join('')}</ul>
 
         <p class="how">Answer each check in your head before you open the answer. Then tick the part off.</p>
         <a class="start" href="#part-1">Start part 1</a>

@@ -1,4 +1,5 @@
 import { DiagramComponent } from '../componentTypes.ts';
+import { InlineText } from '../inlineText.ts';
 import { escapeHtml } from '../escapeHtml.ts';
 import { DiagramIcons } from '../diagram/icons.ts';
 import { DiagramLayout, type Box, type Layout } from '../diagram/layout.ts';
@@ -126,7 +127,9 @@ export class DiagramView {
   ): string {
     const items = component.nodes
       .map((node) => {
-        const detail = node.detail ? `: ${escapeHtml(node.detail)}` : '';
+        const detail = node.detail
+          ? `: <span data-detail>${InlineText.render(node.detail)}</span>`
+          : '';
         return `<li><strong>${escapeHtml(node.label)}</strong>${detail}</li>`;
       })
       .join('');

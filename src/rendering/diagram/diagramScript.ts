@@ -14,7 +14,7 @@ export const diagramScript = `
 
   const parts = (li) => {
     const label = li.querySelector('strong').textContent;
-    return { label, detail: li.textContent.slice(label.length).replace(/^: /, '') };
+    return { label, detail: li.querySelector('[data-detail]')?.innerHTML ?? '' };
   };
 
   const steps = (fig, nodes, edges, items) => {
@@ -49,7 +49,7 @@ export const diagramScript = `
       panel.replaceChildren(step, name);
       if (detail) {
         const body = document.createElement('p');
-        body.textContent = detail;
+        body.innerHTML = detail;
         panel.append(body);
       }
       prev.disabled = i === 0;
