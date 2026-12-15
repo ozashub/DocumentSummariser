@@ -39,7 +39,7 @@ npm start
 
 The command creates:
 
-- `output.md`, containing the parsed document
+- `test_data/11B1.md`, containing the parsed document
 - `study-guide.html`, containing the rendered study guide
 
 To use another document or output path, update the paths in `src/main.ts`.
