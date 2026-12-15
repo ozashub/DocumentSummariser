@@ -9,4 +9,6 @@ const parsedMarkdown = await DocumentParser.parseDocument(sourceFiles);
 await DocumentParser.saveDocument(parsedMarkdown, parsedMarkdownFiles);
 
 const html = await DocumentSummariser.summariseDocument(parsedMarkdown);
-DocumentSummariser.saveToHTML(html, finalStudyGuide);
+if (html) {
+  DocumentSummariser.saveToHTML(html, finalStudyGuide);
+}

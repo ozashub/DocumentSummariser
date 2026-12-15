@@ -27,7 +27,8 @@ export class DocumentSummariser {
     );
 
     if (!output) {
-      throw new Error('AI returned no output');
+      console.log('Output missing; Function summariseDocument');
+      return '';
     }
 
     const cleanJson = output
