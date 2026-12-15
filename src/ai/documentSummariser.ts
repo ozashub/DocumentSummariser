@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { basename } from 'node:path';
 import { AI } from './openAI.js';
 import {
   documentSummarisationInstructions,
@@ -8,6 +9,19 @@ import { StudyGuide } from '../rendering/componentTypes.ts';
 import { Render } from '../rendering/render.ts';
 
 export class DocumentSummariser {
+  // Parsed markdown keyed by file name; this object is what the AI receives.
+  public static documentData: Record<string, string> = {};
+
+  private static loadDocuments(paths: string[]): void {
+    this.documentData = {};
+
+    for (const filePath of paths) {
+      const name = basename(filePath);
+      const key = name in this.documentData ? filePath : name;
+      this.documentData[key] = fs.readFileSync(filePath, 'utf-8');
+    }
+  }
+
   public static saveToHTML(html: string, path: string): void {
     fs.writeFileSync(path, html, 'utf-8');
     console.log(`Successfully saved to HTML. Output: ${path}`);
@@ -32,10 +46,11 @@ export class DocumentSummariser {
       }
     }
 
+    this.loadDocuments(paths);
+
     console.log(`Sending ${paths.length} parsed document(s) to: ${AI.aiModel}`);
     const output = await AI.prompt(
-      paths,
-      documentSummarisationPrompt,
+      `# SOURCE DOCUMENTS\n\n${JSON.stringify(this.documentData, null, 2)}\n\n${documentSummarisationPrompt}`,
       documentSummarisationInstructions,
     );
 
