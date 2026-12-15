@@ -1,8 +1,8 @@
-# Document Summariser
+# StudyHelper
 
 AI has been used for the JSON schema, prompt and the frontend design. The logic was created by yours truly.
 
-Document Summariser turns PDFs, PowerPoints, and other supported documents into a focused study guide. It extracts the document, sends the result to an AI model, and renders a dark, accessible HTML guide with explanations, questions, flashcards, comparisons, diagrams, dry runs, and revision tasks.
+StudyHelper is an optimised study helper for people with ADHD, short attention spans, or anyone who cannot be bothered to listen in lesson. It turns PDFs, PowerPoints, and other supported documents into a focused study guide. It extracts the document, sends the result to an AI model, and renders a dark, accessible HTML guide with explanations, questions, flashcards, comparisons, diagrams, dry runs, and revision tasks.
 
 The guide is designed to help learners understand and remember material. It uses plain language, active recall, feedback, and realistic practice instead of producing a long rewritten document.
 
@@ -47,7 +47,7 @@ To use another document or output path, update the paths in `src/main.ts`.
 ## How it works
 
 1. `DocumentParser` uploads the source document to LlamaCloud and extracts its text, tables, metadata, and speaker notes.
-2. `DocumentSummariser` sends the extracted text to the configured OpenAI model.
+2. `DocumentSummariser` keeps the extracted text in `documentData` (file name to Markdown) and sends it to the configured OpenAI model as plain text.
 3. The model returns a validated study-guide structure.
 4. `Render` converts that structure into a responsive HTML document.
 
