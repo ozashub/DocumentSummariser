@@ -47,7 +47,7 @@ To use another document or output path, update the paths in `src/main.ts`.
 ## How it works
 
 1. `DocumentParser` uploads the source document to LlamaCloud and extracts its text, tables, metadata, and speaker notes.
-2. `DocumentSummariser` keeps the extracted text in `documentData` (file name to Markdown) and sends it to the configured OpenAI model as plain text.
+2. `DocumentSummariser` takes the extracted text and sends it to the configured OpenAI model as plain text.
 3. The model returns a validated study-guide structure.
 4. `Render` converts that structure into a responsive HTML document.
 

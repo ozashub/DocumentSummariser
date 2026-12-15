@@ -18,7 +18,7 @@ Priorities, in this order:
 
 # 1. READ THE SOURCE FIRST
 
-The source documents are in the JSON object at the start of this message. Each key is a file name. Each value is the full Markdown of that file. If there is more than one file, treat them as one lesson and write one guide.
+The source documents are in Markdown at the start of this message. A line with three hyphens divides separate documents. Treat them as one lesson and write one guide.
 
 Read all of the source before you write. Find:
 - the subject and the learning outcomes or assessment criteria, if the source states them;
